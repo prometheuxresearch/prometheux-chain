@@ -27,6 +27,8 @@ from .ontology.manage_ontologies import save_ontology
 from .ontology.manage_ontologies import list_ontologies
 from .ontology.manage_ontologies import load_ontology
 from .ontology.manage_ontologies import copy_ontology
+from .ontology.manage_ontologies import archive_ontology
+from .ontology.manage_ontologies import unarchive_ontology
 from .ontology.manage_ontologies import export_ontology
 from .ontology.manage_ontologies import export_tree
 from .ontology.manage_ontologies import import_ontology
