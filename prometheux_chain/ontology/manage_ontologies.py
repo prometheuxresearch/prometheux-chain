@@ -53,6 +53,20 @@ def copy_ontology(ontology_id, new_ontology_name=None, compute=None):
         ontology_id=ontology_id, new_ontology_name=new_ontology_name, compute=compute), "copy")
 
 
+def archive_ontology(ontology_id):
+    """Archive a project: it is treated as deleted until unarchived, and nothing in it is lost.
+
+    An owner's archive applies to everyone the project is shared with; a
+    collaborator's applies to them alone. Returns the archive state.
+    """
+    return _check(JarvisPyClient.archive_ontology(ontology_id=ontology_id), "archive")
+
+
+def unarchive_ontology(ontology_id):
+    """Bring an archived project back as it was. Returns the archive state."""
+    return _check(JarvisPyClient.unarchive_ontology(ontology_id=ontology_id), "unarchive")
+
+
 def export_tree(ontology_id, slug=None):
     """Export a project as a file tree: ``{"ontology", "files", "warnings"}``.
 

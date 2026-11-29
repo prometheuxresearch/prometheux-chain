@@ -483,6 +483,16 @@ class JarvisPyClient:
         return JarvisPyClient._request("POST", "/api/v1/ontologies/copy", json=payload)
 
     @staticmethod
+    def archive_ontology(ontology_id):
+        return JarvisPyClient._request("POST", "/api/v1/ontologies/archive",
+                                       json={'ontology_id': ontology_id})
+
+    @staticmethod
+    def unarchive_ontology(ontology_id):
+        return JarvisPyClient._request("POST", "/api/v1/ontologies/unarchive",
+                                       json={'ontology_id': ontology_id})
+
+    @staticmethod
     def export_tree(ontology_id, slug=None):
         payload = {'ontology_id': ontology_id}
         if slug:

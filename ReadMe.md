@@ -99,7 +99,7 @@ The SDK exposes a flat, function-based API (`import prometheux_chain as px`)
 covering the user-facing JarvisPy backend:
 
 - **Ontologies** — `save_ontology`, `list_ontologies`, `load_ontology`, `copy_ontology`,
-  `export_ontology` / `import_ontology`, `export_workspace` / `import_workspace`,
+  `archive_ontology` / `unarchive_ontology`, `export_ontology` / `import_ontology`, `export_workspace` / `import_workspace`,
   `list_templates`, `import_template`, `create_ontology_from_context`,
   `create_snapshot`, `list_snapshots`, `restore_snapshot`, `delete_snapshot`.
 - **Data sources** — `connect_sources`, `list_sources`, `infer_schema`,
