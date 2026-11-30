@@ -16,14 +16,14 @@ def _check(response, action="operation"):
     return response.get('data')
 
 
-def visualize_concept_lineage(ontology_id):
+def visualize_concept_lineage(project_id):
     """Return concept-level lineage (nodes + transitive dependency edges)."""
     return _check(JarvisPyClient.visualize_concept_lineage(
-        ontology_id=ontology_id,
+        project_id=project_id,
     ), "visualize concept lineage")
 
 
-def build_graph(ontology_id, output_predicate, column_roles, page=1,
+def build_graph(project_id, output_predicate, column_roles, page=1,
                 page_size=0, order_by=None, pagination_mode="records", max_depth=50,
                 source_node=None, target_node=None, recompute=False, compute=None):
     """Build a graph visualization from an edge predicate's output facts.
@@ -32,7 +32,7 @@ def build_graph(ontology_id, output_predicate, column_roles, page=1,
     (and optionally ``edge_value``).
     """
     return _check(JarvisPyClient.build_graph(
-        ontology_id=ontology_id, output_predicate=output_predicate, column_roles=column_roles,
+        project_id=project_id, output_predicate=output_predicate, column_roles=column_roles,
         page=page, page_size=page_size, order_by=order_by,
         pagination_mode=pagination_mode, max_depth=max_depth, source_node=source_node,
         target_node=target_node, recompute=recompute, compute=compute,
@@ -44,10 +44,10 @@ def list_graph_functions():
     return _check(JarvisPyClient.list_graph_functions(), "list graph functions")
 
 
-def run_graph_analytics(ontology_id, output_predicate, column_roles, function,
+def run_graph_analytics(project_id, output_predicate, column_roles, function,
                         function_params=None, compute=None):
     """Run a graph analytics function (e.g. pagerank, cc, dc, paths) over an edge predicate."""
     return _check(JarvisPyClient.run_graph_analytics(
-        ontology_id=ontology_id, output_predicate=output_predicate, column_roles=column_roles,
+        project_id=project_id, output_predicate=output_predicate, column_roles=column_roles,
         function=function, function_params=function_params, compute=compute,
     ), "run graph analytics")

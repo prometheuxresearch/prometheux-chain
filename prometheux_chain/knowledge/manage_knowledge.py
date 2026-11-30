@@ -134,8 +134,8 @@ def onboarding_status():
     return _check(JarvisPyClient.onboarding_status(), "onboarding status")
 
 
-def ontology_text(ontology_id, refresh=False):
+def project_text(project_id, refresh=False):
     """Return the Document view payload (summary + rendered Vadalog) for a project."""
-    return _check(JarvisPyClient.ontology_text(
-        ontology_id=ontology_id, refresh=refresh,
+    return _check(JarvisPyClient.project_text(
+        project_id=project_id, refresh=refresh,
     ), "project text")

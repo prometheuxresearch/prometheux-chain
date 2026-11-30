@@ -27,7 +27,7 @@ setup(
     include_package_data=True,
     author='Prometheux Limited',
     author_email='davben@prometheux.co.uk',
-    description='Prometheux Chain is a Python SDK to build, evolve and deploy your ontologies.',
+    description='Prometheux Chain is a Python SDK to build, evolve and deploy your projects.',
     long_description=long_description,
     long_description_content_type='text/markdown',
     url='https://github.com/prometheuxresearch/prometheux-chain',
