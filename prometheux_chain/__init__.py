@@ -22,25 +22,25 @@ from .config import config
 from .data.database import Database
 
 # ── Projects ────────────────────────────────────────────────────────────────
-from .ontology.manage_ontologies import cleanup_ontologies
-from .ontology.manage_ontologies import save_ontology
-from .ontology.manage_ontologies import list_ontologies
-from .ontology.manage_ontologies import load_ontology
-from .ontology.manage_ontologies import copy_ontology
-from .ontology.manage_ontologies import archive_ontology
-from .ontology.manage_ontologies import unarchive_ontology
-from .ontology.manage_ontologies import export_ontology
-from .ontology.manage_ontologies import export_tree
-from .ontology.manage_ontologies import import_ontology
-from .ontology.manage_ontologies import export_workspace
-from .ontology.manage_ontologies import import_workspace
-from .ontology.manage_ontologies import list_templates
-from .ontology.manage_ontologies import import_template
-from .ontology.manage_ontologies import create_ontology_from_context
-from .ontology.manage_ontologies import create_snapshot
-from .ontology.manage_ontologies import list_snapshots
-from .ontology.manage_ontologies import restore_snapshot
-from .ontology.manage_ontologies import delete_snapshot
+from .project.manage_projects import cleanup_projects
+from .project.manage_projects import save_project
+from .project.manage_projects import list_projects
+from .project.manage_projects import load_project
+from .project.manage_projects import copy_project
+from .project.manage_projects import archive_project
+from .project.manage_projects import unarchive_project
+from .project.manage_projects import export_project
+from .project.manage_projects import export_tree
+from .project.manage_projects import import_project
+from .project.manage_projects import export_workspace
+from .project.manage_projects import import_workspace
+from .project.manage_projects import list_templates
+from .project.manage_projects import import_template
+from .project.manage_projects import create_project_from_context
+from .project.manage_projects import create_snapshot
+from .project.manage_projects import list_snapshots
+from .project.manage_projects import restore_snapshot
+from .project.manage_projects import delete_snapshot
 
 # ── Data ────────────────────────────────────────────────────────────────────
 from .data.manage_data import cleanup_sources
@@ -99,7 +99,7 @@ from .auth.manage_auth import revoke_token
 from .auth.manage_auth import revoke_specific_token
 from .auth.manage_auth import revoke_all_tokens
 
-# ── Ontology ────────────────────────────────────────────────────────────────
+# ── Ontology schema ────────────────────────────────────────────────────────────
 from .ontology_schema.manage_ontology_schema import save_ontology_schema
 from .ontology_schema.manage_ontology_schema import load_ontology_schema
 from .ontology_schema.manage_ontology_schema import update_concept_ontology_schema_type
@@ -119,7 +119,7 @@ from .knowledge.manage_knowledge import auto_seed
 from .knowledge.manage_knowledge import interview_template
 from .knowledge.manage_knowledge import submit_interview
 from .knowledge.manage_knowledge import onboarding_status
-from .knowledge.manage_knowledge import ontology_text
+from .knowledge.manage_knowledge import project_text
 
 # ── Agent ───────────────────────────────────────────────────────────────────
 from .agent.manage_agent import agent_chat

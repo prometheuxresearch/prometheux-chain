@@ -122,7 +122,7 @@ def _program_from_translation(data):
 
 
 def validate_concept(definition, concept_type="logic", concept_name="",
-                     ontology_id=None, concept_config=None):
+                     project_id=None, concept_config=None):
     """Validate a concept body without persisting it.
 
     Returns ``{'valid': True/False, ...}``. Unlike ``analyze_program``, this is
@@ -130,5 +130,5 @@ def validate_concept(definition, concept_type="logic", concept_name="",
     """
     return _check(JarvisPyClient.validate_concept(
         definition=definition, concept_type=concept_type, concept_name=concept_name,
-        ontology_id=ontology_id, concept_config=concept_config,
+        project_id=project_id, concept_config=concept_config,
     ), "validate")

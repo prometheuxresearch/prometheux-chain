@@ -28,26 +28,26 @@ def send():
         yield send
 
 
-def test_archive_posts_the_ontology_id(send):
+def test_archive_posts_the_project_id(send):
     send.return_value = _Response({"status": "success", "data": {
-        "ontology_id": "o1", "archived": True, "archived_at": "2026-11-29T16:12:13+00:00"}})
-    state = px.archive_ontology("o1")
+        "project_id": "o1", "archived": True, "archived_at": "2026-11-29T16:12:13+00:00"}})
+    state = px.archive_project("o1")
     method, url = send.call_args.args
-    assert (method, url.endswith("/api/v1/ontologies/archive")) == ("POST", True)
-    assert send.call_args.kwargs["json"] == {"ontology_id": "o1"}
+    assert (method, url.endswith("/api/v1/projects/archive")) == ("POST", True)
+    assert send.call_args.kwargs["json"] == {"project_id": "o1"}
     assert state["archived"] is True
 
 
-def test_unarchive_posts_the_ontology_id(send):
+def test_unarchive_posts_the_project_id(send):
     send.return_value = _Response({"status": "success", "data": {
-        "ontology_id": "o1", "archived": False, "archived_at": None}})
-    state = px.unarchive_ontology("o1")
-    assert send.call_args.args[1].endswith("/api/v1/ontologies/unarchive")
-    assert send.call_args.kwargs["json"] == {"ontology_id": "o1"}
+        "project_id": "o1", "archived": False, "archived_at": None}})
+    state = px.unarchive_project("o1")
+    assert send.call_args.args[1].endswith("/api/v1/projects/unarchive")
+    assert send.call_args.kwargs["json"] == {"project_id": "o1"}
     assert state["archived"] is False
 
 
-def test_an_unknown_ontology_raises(send):
-    send.return_value = _Response({"status": "error", "message": "Ontology 'x' not found"}, 404)
+def test_an_unknown_project_raises(send):
+    send.return_value = _Response({"status": "error", "message": "Project 'x' not found"}, 404)
     with pytest.raises(Exception, match="not found"):
-        px.archive_ontology("x")
+        px.archive_project("x")

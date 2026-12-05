@@ -1,7 +1,7 @@
 # Prometheux Chain
 
 ## Description
-Prometheux Chain is a Python SDK designed to help you create, evolve, and deploy ontologies with ease. The SDK offers the following capabilities:
+Prometheux Chain is a Python SDK designed to help you create, evolve, and deploy projects with ease. The SDK offers the following capabilities:
 
 - Data Ingestion: Seamlessly integrate data from various sources, including databases and files.
 - Reasoning & Knowledge Augmentation: Perform logical reasoning to derive new insights and augment your existing knowledge base.
@@ -37,7 +37,7 @@ pip install --upgrade prometheux-chain
 
 ## Usage
 
-This guide demonstrates how to get started with the Prometheux Chain SDK. The example below outlines a typical workflow, including creating an ontology, defining concept logic, and running concepts to generate results.
+This guide demonstrates how to get started with the Prometheux Chain SDK. The example below outlines a typical workflow, including creating a project, defining concept logic, and running concepts to generate results.
 
 ### Workflow
 
@@ -57,9 +57,9 @@ os.environ['PMTX_TOKEN'] = 'my_pmtx_token'
 px.config.set('JARVISPY_URL', "https://platform.prometheux.ai/jarvispy/'my_organization'/'my_username'")
 ```
 
-#### Create a new ontology
+#### Create a new project
 ```python
-ontology_id = px.save_ontology(ontology_name="test_ontology")
+project_id = px.save_project(project_name="test_project")
 ```
 
 #### Define concept logic using Vadalog syntax and save it
@@ -78,17 +78,17 @@ location(Location) :- company(_,Location).
 
 @output("location").
 """
-px.save_concept(ontology_id=ontology_id, definition=definition)
+px.save_concept(project_id=project_id, definition=definition)
 ```
 
 #### Run the concept to generate results
 ```python
-px.run_concept(ontology_id=ontology_id, concept_name="location")
+px.run_concept(project_id=project_id, concept_name="location")
 ```
 
 #### Fetch the produced facts
 ```python
-results = px.fetch_results(ontology_id=ontology_id, output_predicate="location")
+results = px.fetch_results(project_id=project_id, output_predicate="location")
 ```
 
 ---
@@ -98,9 +98,9 @@ results = px.fetch_results(ontology_id=ontology_id, output_predicate="location")
 The SDK exposes a flat, function-based API (`import prometheux_chain as px`)
 covering the user-facing JarvisPy backend:
 
-- **Ontologies** — `save_ontology`, `list_ontologies`, `load_ontology`, `copy_ontology`,
-  `archive_ontology` / `unarchive_ontology`, `export_ontology` / `import_ontology`, `export_workspace` / `import_workspace`,
-  `list_templates`, `import_template`, `create_ontology_from_context`,
+- **Projects** — `save_project`, `list_projects`, `load_project`, `copy_project`,
+  `archive_project` / `unarchive_project`, `export_project` / `import_project`, `export_workspace` / `import_workspace`,
+  `list_templates`, `import_template`, `create_project_from_context`,
   `create_snapshot`, `list_snapshots`, `restore_snapshot`, `delete_snapshot`.
 - **Data sources** — `connect_sources`, `list_sources`, `infer_schema`,
   `list_sheets`, `list_demo_sources`, `refresh_sources`, `preview_datasource`,
@@ -120,7 +120,7 @@ covering the user-facing JarvisPy backend:
   `create_context_notes_from_file`, `get_context_note`, `update_context_note`,
   `create_context_edge`, `delete_context_note`, `search_context_notes`,
   `auto_seed`, `interview_template`, `submit_interview`, `onboarding_status`,
-  `ontology_text`.
+  `project_text`.
 - **Agent** — `agent_chat` (streaming), `agent_reset`.
 - **Assistant** — `list_skills`, `get_skill`, `get_company_info`.
 - **Sharing** — `create_share`, `revoke_share`, `update_share_role`,
@@ -169,7 +169,7 @@ return Python generators you iterate over.
 
 #### Chat with the Vadalog AI agent (NDJSON stream)
 ```python
-for event in px.agent_chat(ontology_id=ontology_id, message="What does this ontology do?"):
+for event in px.agent_chat(project_id=project_id, message="What does this project do?"):
     if event.get("type") == "content":
         print(event["data"]["chunk"], end="")
 ```
@@ -178,14 +178,14 @@ for event in px.agent_chat(ontology_id=ontology_id, message="What does this onto
 WebSocket streaming requires the `websocket-client` dependency (installed
 automatically with the SDK).
 ```python
-for event in px.run_concept_stream(ontology_id=ontology_id, concept_name="location"):
+for event in px.run_concept_stream(project_id=project_id, concept_name="location"):
     print(event.get("event"), event.get("data"))
     # iteration ends after the terminal "complete" or "error" event
 ```
 
 #### Auto-seed the context layer from connected data sources (NDJSON stream)
 ```python
-for event in px.auto_seed(scope="project", scope_id=ontology_id):
+for event in px.auto_seed(scope="project", scope_id=project_id):
     print(event)
 ```
 
