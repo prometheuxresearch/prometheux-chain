@@ -123,7 +123,7 @@ jobs:
           python - <<'PY'
           import prometheux_chain as pc
 
-          expected = ("list_concepts", "run_concept", "save_ontology", "agent_chat", "config")
+          expected = ("list_concepts", "run_concept", "save_project", "agent_chat", "config")
           missing = [name for name in expected if not hasattr(pc, name)]
           if missing:
               raise SystemExit(f"public API is missing: {missing}")
