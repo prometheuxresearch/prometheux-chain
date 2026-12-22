@@ -65,6 +65,7 @@ from .concept.manage_concepts import list_concepts
 from .concept.manage_concepts import run_concept
 from .concept.manage_concepts import run_concept_stream
 from .concept.manage_concepts import save_concept
+from .client.jarvispy_client import ConceptConflictError
 from .concept.manage_concepts import rename_concept
 from .concept.manage_concepts import reorder_concepts
 from .concept.manage_concepts import fetch_results
