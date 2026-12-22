@@ -20,14 +20,22 @@ def save_concept(project_id, definition, python_scripts=None,
                  description=None, concept_type="logic", concept_name=None,
                  binds=None, output_predicate="", existing_name=None,
                  position=None, group="group_id", compute=None, force_overwrite=False,
-                 concept_config=None):
-    """Save a concept. Only ``definition`` is required; everything else has defaults."""
+                 concept_config=None, override_global=False, confirm_impact=False):
+    """Save a concept. Only ``definition`` is required; everything else has defaults.
+
+    Some saves are refused until confirmed, with ``ConceptConflictError``:
+    a project concept named like a global one (``override_global=True`` makes
+    the project read its own version), and a save that takes away columns
+    other concepts read (``confirm_impact=True``; the error's ``data["readers"]``
+    names each one and why it would break).
+    """
     return _check(JarvisPyClient.save_concept(
         project_id=project_id, definition=definition, python_scripts=python_scripts,
         description=description, concept_type=concept_type,
         concept_name=concept_name, binds=binds, output_predicate=output_predicate,
         existing_name=existing_name, position=position, group=group, compute=compute,
-        force_overwrite=force_overwrite, concept_config=concept_config), "save")
+        force_overwrite=force_overwrite, concept_config=concept_config,
+        override_global=override_global, confirm_impact=confirm_impact), "save")
 
 
 def rename_concept(project_id, old_name, new_name):

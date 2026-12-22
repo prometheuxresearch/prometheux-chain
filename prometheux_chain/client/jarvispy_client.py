@@ -108,6 +108,23 @@ def _resolve_user_agent():
 _USER_AGENT = _resolve_user_agent()
 
 
+class ConceptConflictError(Exception):
+    """A concept write the platform refused with 409 until the caller confirms it.
+
+    ``error_code`` says which refusal it is: ``CONCEPT_CONFLICT`` (the name
+    belongs to another concept; ``force_overwrite``), ``GLOBAL_OVERRIDE`` (a
+    project concept would shadow a global one; ``override_global``),
+    ``GLOBAL_IMPACT`` or ``SHAPE_IMPACT`` (the write would change concepts that
+    read this one; ``confirm_impact``). ``data`` is the rest of what the
+    platform sent, such as the readers that would break.
+    """
+
+    def __init__(self, message, error_code, data=None):
+        super().__init__(message)
+        self.error_code = error_code
+        self.data = data or {}
+
+
 class JarvisPyClient:
 
     @staticmethod
@@ -438,6 +455,19 @@ class JarvisPyClient:
                 pass
 
     @staticmethod
+    def _raise_conflict(response):
+        """Raise a concept conflict as ``ConceptConflictError``; return for any other 409."""
+        try:
+            body = response.json()
+        except ValueError:
+            return
+        if not isinstance(body, dict) or body.get('status') != 'conflict':
+            return
+        data = dict(body.get('data') or {})
+        error_code = data.pop('errorCode', 'CONCEPT_CONFLICT')
+        raise ConceptConflictError(body.get('message') or response.text, error_code, data)
+
+    @staticmethod
     def _handle_response(response):
         if response.status_code == 401:
             raise Exception("Unauthorized: Invalid or expired token. Please check your PMTX_TOKEN.")
@@ -445,7 +475,9 @@ class JarvisPyClient:
             raise Exception("Forbidden: You don't have permission to perform this action.")
         elif response.status_code == 404:
             raise Exception("Not Found: The requested resource was not found.")
-        elif response.status_code >= 400:
+        elif response.status_code == 409:
+            JarvisPyClient._raise_conflict(response)
+        if response.status_code >= 400:
             raise Exception(f"HTTP Error {response.status_code}: {response.text}")
         try:
             return response.json()
@@ -681,7 +713,7 @@ class JarvisPyClient:
                      description=None, concept_type="logic", concept_name=None,
                      binds=None, output_predicate="", existing_name=None,
                      position=None, group="group_id", compute=None, force_overwrite=False,
-                     concept_config=None):
+                     concept_config=None, override_global=False, confirm_impact=False):
         payload = {'definition': definition, 'concept_type': concept_type}
         if python_scripts:
             payload['python_scripts'] = python_scripts
@@ -705,6 +737,10 @@ class JarvisPyClient:
             payload['force_overwrite'] = force_overwrite
         if concept_config is not None:
             payload['concept_config'] = concept_config
+        if override_global:
+            payload['override_global'] = True
+        if confirm_impact:
+            payload['confirm_impact'] = True
         return JarvisPyClient._request("POST", f"/api/v1/concepts/{project_id}/save", json=payload)
 
     @staticmethod
